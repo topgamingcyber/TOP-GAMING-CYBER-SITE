@@ -275,3 +275,55 @@ footer .logo {
   background: #0b1425;
   padding: 12px;
 }
+
+/* TOP Gaming Store refinements */
+#featured-products .product img {
+  object-fit: contain;
+  height: 190px;
+  padding: 12px;
+}
+
+#product-comparison {
+  overflow: hidden;
+}
+
+#product-comparison table {
+  color: #dceaff;
+}
+
+#product-comparison th {
+  color: #42a5ff;
+}
+
+#product-comparison tbody tr:hover {
+  background: #172b49;
+}
+
+.product-info a:hover,
+.guide-link:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+@media(max-width:600px) {
+  .deals-hero {
+    padding: 48px 16px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+    gap: 12px;
+  }
+
+  #featured-products {
+    padding: 20px 12px;
+  }
+
+  #featured-products .product img {
+    height: 145px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+}
