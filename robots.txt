@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://topgamingcyber.github.io/TOP-GAMING-CYBER-SITE/sitemap.xml
