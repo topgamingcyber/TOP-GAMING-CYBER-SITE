@@ -126,3 +126,56 @@ for category, feeds in FEEDS.items():
     print(f"Updated {path}")
 
 print("TOP News update completed.")
+
+
+# Update the homepage preview using the latest generated news cards.
+import re
+
+home_path = "index.html"
+with open(home_path, encoding="utf-8") as file:
+    homepage = file.read()
+
+start_marker = "<!-- HOME_NEWS_START -->"
+end_marker = "<!-- HOME_NEWS_END -->"
+
+if start_marker not in homepage or end_marker not in homepage:
+    raise RuntimeError("Homepage news markers missing")
+
+preview = ['<section class="home-news" id="latest-news">',
+           '<div class="home-section-heading">',
+           '<p class="eyebrow">STAY UPDATED</p>',
+           '<h2>Latest News</h2>',
+           '<p>Fresh gaming and cybersecurity headlines.</p>',
+           '</div>', '<div class="home-news-grid">']
+
+for category, label in (("gaming", "Gaming News"), ("cyber", "Cyber News")):
+    with open(f"news/{category}/index.html", encoding="utf-8") as file:
+        news_page = file.read()
+
+    match = re.search(
+        r"<!-- AUTO_NEWS_START -->(.*?)<!-- AUTO_NEWS_END -->",
+        news_page, re.S
+    )
+    if not match:
+        raise RuntimeError(f"News markers missing for {category}")
+
+    cards = re.findall(
+        r'<article class="card">.*?</article>',
+        match.group(1), re.S
+    )
+
+    preview.append(f'<div class="home-news-category"><h3>{label}</h3>')
+    for card in cards[:3]:
+        preview.append(card)
+    preview.append(f'<a class="text-link" href="news/{category}/">View all {label} →</a></div>')
+
+preview.extend(['</div>', '</section>'])
+generated_preview = "\n".join(preview)
+
+before, remainder = homepage.split(start_marker, 1)
+_, after = remainder.split(end_marker, 1)
+
+with open(home_path, "w", encoding="utf-8") as file:
+    file.write(before + start_marker + "\n" + generated_preview + "\n" + end_marker + after)
+
+print("Homepage Latest News preview updated.")

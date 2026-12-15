@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news/gaming/index.html news/cyber/index.html
+          git add index.html news/gaming/index.html news/cyber/index.html
           if ! git diff --cached --quiet; then
             git commit -m "Automatically update TOP News"
             git push
