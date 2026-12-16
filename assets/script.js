@@ -1,11 +1,14 @@
+
 (() => {
   "use strict";
 
   const GA_ID = "G-HN62SJEHB5";
   const KEY = "topGamingAnalyticsConsent";
-  const root = new URL("../", document.currentScript.src);
   const GA_COOKIE = "_ga_" + GA_ID.replace("G-", "");
+  const root = new URL("../", document.currentScript.src);
+
   let loaded = false;
+  let consent = null;
 
   function setupGoogleTag() {
     window.dataLayer = window.dataLayer || [];
@@ -22,10 +25,9 @@
   }
 
   function startAnalytics() {
-    if (loaded) return;
-    loaded = true;
+    if (loaded || consent !== "accepted") return;
 
-    setupGoogleTag();
+    loaded = true;
     window.gtag("consent", "update", {
       analytics_storage: "granted"
     });
@@ -53,6 +55,8 @@
   }
 
   function save(choice) {
+    consent = choice;
+
     try {
       localStorage.setItem(KEY, choice);
     } catch (error) {}
@@ -60,7 +64,7 @@
     if (choice === "accepted") {
       startAnalytics();
     } else {
-      if (loaded && window.gtag) {
+      if (window.gtag) {
         window.gtag("consent", "update", {
           analytics_storage: "denied",
           ad_storage: "denied",
@@ -77,6 +81,8 @@
   function showBanner() {
     banner.hidden = false;
   }
+
+  setupGoogleTag();
 
   const banner = document.createElement("section");
   banner.id = "top-consent-banner";
@@ -119,14 +125,15 @@
   banner.querySelector("#top-consent-reject")
     .addEventListener("click", () => save("rejected"));
 
-  let choice = null;
   try {
-    choice = localStorage.getItem(KEY);
-  } catch (error) {}
+    consent = localStorage.getItem(KEY);
+  } catch (error) {
+    consent = null;
+  }
 
-  if (choice === "accepted") {
+  if (consent === "accepted") {
     startAnalytics();
-  } else if (choice === "rejected") {
+  } else if (consent === "rejected") {
     deleteAnalyticsCookies();
   } else {
     showBanner();
