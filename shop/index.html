@@ -2,309 +2,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore gaming phones, laptops, PCs and accessories at TOP Gaming & Cyber.">
-  <meta name="theme-color" content="#080b14">
-  <title>Shop Gaming Products | TOP Gaming & Cyber</title>
-  <link rel="stylesheet" href="../assets/style.css">
-  <style>
-    .shop-wrap {
-      max-width: 1150px;
-      margin: auto;
-      padding: 45px 20px 75px;
-    }
-    .shop-hero {
-      text-align: center;
-      padding: 45px 20px;
-      background: radial-gradient(ellipse at top, #153e70, #080b14 75%);
-      border-radius: 16px;
-      margin-bottom: 30px;
-    }
-    .shop-hero h1 {
-      font-size: clamp(32px, 7vw, 55px);
-    }
-    .shop-hero p { color: #aebdd2; }
-    .shop-search {
-      width: 100%;
-      max-width: 600px;
-      padding: 15px;
-      margin-top: 22px;
-      border: 1px solid #24528a;
-      border-radius: 9px;
-      background: #101a2c;
-      color: white;
-      font-size: 16px;
-    }
-    .shop-categories {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 25px 0 35px;
-    }
-    .shop-categories button {
-      padding: 10px 17px;
-      border: 1px solid #24528a;
-      border-radius: 25px;
-      background: #101a2c;
-      color: white;
-      cursor: pointer;
-    }
-    .shop-categories button.active,
-    .shop-categories button:hover {
-      background: #168cff;
-      color: #061426;
-    }
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 17px;
-    }
-    .shop-product {
-      padding: 22px;
-      border: 1px solid #1d3558;
-      border-radius: 13px;
-      background: linear-gradient(145deg,#142746,#0b1120);
-      display: flex;
-      flex-direction: column;
-      min-height: 225px;
-    }
-    .shop-product .emoji {
-      font-size: 35px;
-      margin-bottom: 12px;
-    }
-    .shop-product small { color: #42a5ff; }
-    .shop-product h2 { font-size: 19px; margin: 7px 0; }
-    .shop-product p {
-      color: #aebdd2;
-      font-size: 13px;
-      flex: 1;
-    }
-    .shop-product a {
-      display: block;
-      text-align: center;
-      padding: 11px;
-      margin-top: 17px;
-      border-radius: 7px;
-      background: #168cff;
-      color: #061426;
-      font-weight: bold;
-    }
-    .shop-product a:hover { filter: brightness(1.15); }
-    .shop-note {
-      color: #aebdd2;
-      font-size: 12px;
-      text-align: center;
-      margin-top: 30px;
-    }
-    #no-results {
-      display: none;
-      color: #aebdd2;
-      text-align: center;
-      padding: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="Explore gaming phones, PCs, laptops, monitors, accessories and technology at TOP Gaming & Cyber.">
+<title>TOP Gaming & Cyber | Gaming Shop</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.shop-wrap{max-width:1200px;margin:auto;padding:35px 20px 70px}
+.shop-hero{text-align:center;padding:55px 20px;background:radial-gradient(ellipse at top,#153e70,#080b14 75%);border:1px solid #1d3558;border-radius:18px}
+.shop-hero h1{font-size:clamp(34px,7vw,58px);line-height:1.15}
+.shop-hero p{color:#aebdd2}
+.shop-search{width:100%;max-width:650px;padding:16px;margin-top:24px;border:1px solid #24528a;border-radius:10px;background:#101a2c;color:white;font-size:16px}
+.shop-search:focus{outline:2px solid #168cff}
+.shop-count{color:#aebdd2;text-align:center;margin:15px 0}
+.shop-categories{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:27px 0}
+.shop-categories button{padding:10px 15px;border:1px solid #24528a;border-radius:25px;background:#101a2c;color:white;cursor:pointer}
+.shop-categories button.active,.shop-categories button:hover{background:#168cff;color:#061426}
+.shop-heading{margin:30px 0 18px}
+.shop-heading p{color:#42a5ff;font-size:12px;font-weight:bold;letter-spacing:3px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.shop-product{padding:21px;border:1px solid #1d3558;border-radius:14px;background:linear-gradient(145deg,#142746,#0b1120);display:flex;flex-direction:column;min-height:235px;transition:.2s}
+.shop-product:hover{transform:translateY(-4px);border-color:#168cff;box-shadow:0 10px 25px #168cff18}
+.shop-product .emoji{font-size:35px;margin-bottom:12px}
+.shop-product small{color:#42a5ff;letter-spacing:1px}
+.shop-product h2{font-size:19px;margin:7px 0}
+.shop-product p{color:#aebdd2;font-size:13px;flex:1}
+.shop-product a{display:block;text-align:center;padding:12px;margin-top:17px;border-radius:8px;background:linear-gradient(90deg,#087cf0,#25a8ff);color:#061426;font-weight:bold}
+.shop-product a:hover{filter:brightness(1.15)}
+#no-results{display:none;text-align:center;color:#aebdd2;padding:35px}
+.shop-note{text-align:center;color:#aebdd2;font-size:12px;margin-top:35px}
+@media(max-width:600px){.shop-wrap{padding:20px 13px 50px}.shop-hero{padding:40px 12px}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-product{padding:13px;min-height:230px}.shop-product h2{font-size:16px}.shop-product p{font-size:12px}.shop-product a{font-size:12px;padding:10px}}
+</style>
 </head>
 <body>
 
 <header class="header">
-  <a href="../index.html" class="logo">TOP<span>.</span></a>
-  <nav aria-label="Shop navigation">
-    <a href="../index.html">Home</a>
-    <a href="../gaming/index.html">Gaming</a>
-    <a href="../news/index.html">News</a>
-    <a href="../cyber/index.html">Cyber Lab</a>
-  </nav>
+<a href="../index.html" class="logo">TOP<span>.</span></a>
+<nav aria-label="Shop navigation">
+<a href="../index.html">Home</a>
+<a href="../gaming/index.html">Gaming</a>
+<a href="./">Shop</a>
+<a href="../news/index.html">News</a>
+<a href="../cyber/index.html">Cyber Lab</a>
+</nav>
 </header>
 
 <main class="shop-wrap">
-  <section class="shop-hero">
-    <p class="eyebrow">TOP GAMING & CYBER STORE</p>
-    <h1>Find Your Next Upgrade.</h1>
-    <p>Explore gaming technology and accessories on Amazon Germany.</p>
-    <input
-      id="shop-search"
-      class="shop-search"
-      type="search"
-      placeholder="Search phones, laptops, headsets..."
-      aria-label="Search products">
-  </section>
+<section class="shop-hero">
+<p class="eyebrow">TOP GAMING & CYBER STORE</p>
+<h1>Find Your Next Upgrade.</h1>
+<p>Explore gaming technology, equipment and accessories.</p>
+<input id="shop-search" class="shop-search" type="search" placeholder="Search products and categories..." aria-label="Search products">
+<p class="shop-count" id="shop-count" aria-live="polite"></p>
+</section>
 
-  <div class="shop-categories" aria-label="Product categories">
-    <button class="active" data-filter="all">All</button>
-    <button data-filter="phones">Phones</button>
-    <button data-filter="laptops">Laptops</button>
-    <button data-filter="pcs">Gaming PCs</button>
-    <button data-filter="headsets">Headsets</button>
-    <button data-filter="keyboards">Keyboards</button>
-    <button data-filter="accessories">Accessories</button>
-  </div>
+<div class="shop-categories" aria-label="Product categories">
+<button class="active" data-filter="all">All Products</button>
+<button data-filter="phones">Phones</button>
+<button data-filter="tablets">Tablets</button>
+<button data-filter="laptops">Laptops</button>
+<button data-filter="pcs">Gaming PCs</button>
+<button data-filter="monitors">Monitors</button>
+<button data-filter="headsets">Headsets</button>
+<button data-filter="keyboards">Keyboards</button>
+<button data-filter="mice">Mice</button>
+<button data-filter="controllers">Controllers</button>
+<button data-filter="audio">Audio</button>
+<button data-filter="network">Networking</button>
+<button data-filter="storage">Storage</button>
+<button data-filter="accessories">Accessories</button>
+</div>
 
-  <section>
-    <p class="eyebrow">EXPLORE PRODUCTS</p>
-    <h2 style="margin-bottom:20px">Gaming Shop</h2>
+<section>
+<div class="shop-heading">
+<p>EXPLORE TOP PRODUCTS</p>
+<h2>Gaming & Technology Shop</h2>
+</div>
 
-    <div class="shop-grid" id="shop-grid">
+<div class="shop-grid" id="shop-grid">
 
-      <article class="shop-product" data-category="phones" data-name="gaming smartphone android">
-        <div class="emoji">📱</div>
-        <small>GAMING PHONES</small>
-        <h2>Gaming Smartphones</h2>
-        <p>Explore powerful smartphones for mobile gaming.</p>
-        <a href="https://www.amazon.de/s?k=gaming+smartphone&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="phones" data-name="gaming smartphone android mobile phone">
+<div class="emoji">📱</div><small>SMARTPHONES</small><h2>Gaming Smartphones</h2><p>Explore powerful smartphones for mobile gaming.</p>
+<a href="https://www.amazon.de/s?k=gaming+smartphone&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="phones" data-name="redmagic gaming phone">
-        <div class="emoji">🎮</div>
-        <small>GAMING PHONES</small>
-        <h2>REDMAGIC Phones</h2>
-        <p>Discover REDMAGIC gaming phone options.</p>
-        <a href="https://www.amazon.de/s?k=RedMagic+gaming+phone&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="phones" data-name="redmagic phone gaming">
+<div class="emoji">🎮</div><small>SMARTPHONES</small><h2>REDMAGIC Phones</h2><p>Explore REDMAGIC gaming phones.</p>
+<a href="https://www.amazon.de/s?k=RedMagic+phone&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="laptops" data-name="gaming laptop">
-        <div class="emoji">💻</div>
-        <small>GAMING LAPTOPS</small>
-        <h2>Gaming Laptops</h2>
-        <p>Compare laptops for gaming and everyday use.</p>
-        <a href="https://www.amazon.de/s?k=gaming+laptop&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="phones" data-name="samsung galaxy smartphone">
+<div class="emoji">📲</div><small>SMARTPHONES</small><h2>Samsung Galaxy</h2><p>Discover Samsung Galaxy phones.</p>
+<a href="https://www.amazon.de/s?k=Samsung+Galaxy+smartphone&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="laptops" data-name="lenovo legion laptop">
-        <div class="emoji">⚡</div>
-        <small>GAMING LAPTOPS</small>
-        <h2>Lenovo Legion</h2>
-        <p>Explore Lenovo Legion gaming laptops.</p>
-        <a href="https://www.amazon.de/s?k=Lenovo+Legion+gaming+laptop&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="phones" data-name="iphone apple smartphone">
+<div class="emoji">🍎</div><small>SMARTPHONES</small><h2>Apple iPhone</h2><p>Explore Apple iPhone models.</p>
+<a href="https://www.amazon.de/s?k=Apple+iPhone&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="pcs" data-name="gaming desktop pc">
-        <div class="emoji">🖥️</div>
-        <small>GAMING PCS</small>
-        <h2>Gaming Desktop PCs</h2>
-        <p>Discover desktop gaming computers.</p>
-        <a href="https://www.amazon.de/s?k=gaming+desktop+PC&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="tablets" data-name="gaming tablet">
+<div class="emoji">📱</div><small>TABLETS</small><h2>Gaming Tablets</h2><p>Find tablets for gaming and entertainment.</p>
+<a href="https://www.amazon.de/s?k=gaming+tablet&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="headsets" data-name="gaming headset">
-        <div class="emoji">🎧</div>
-        <small>HEADSETS</small>
-        <h2>Gaming Headsets</h2>
-        <p>Find wired and wireless gaming headsets.</p>
-        <a href="https://www.amazon.de/s?k=gaming+headset&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="tablets" data-name="ipad apple tablet">
+<div class="emoji">🖥️</div><small>TABLETS</small><h2>Apple iPad</h2><p>Explore iPad models and accessories.</p>
+<a href="https://www.amazon.de/s?k=Apple+iPad&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="keyboards" data-name="mechanical gaming keyboard">
-        <div class="emoji">⌨️</div>
-        <small>KEYBOARDS</small>
-        <h2>Mechanical Keyboards</h2>
-        <p>Explore mechanical and RGB keyboards.</p>
-        <a href="https://www.amazon.de/s?k=mechanical+gaming+keyboard&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="laptops" data-name="gaming laptop">
+<div class="emoji">💻</div><small>LAPTOPS</small><h2>Gaming Laptops</h2><p>Compare laptops for gaming and work.</p>
+<a href="https://www.amazon.de/s?k=gaming+laptop&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="accessories" data-name="gaming mouse">
-        <div class="emoji">🖱️</div>
-        <small>ACCESSORIES</small>
-        <h2>Gaming Mice</h2>
-        <p>Discover gaming mice and wireless options.</p>
-        <a href="https://www.amazon.de/s?k=gaming+mouse&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="laptops" data-name="lenovo legion laptop">
+<div class="emoji">⚡</div><small>LAPTOPS</small><h2>Lenovo Legion</h2><p>Explore Lenovo Legion laptops.</p>
+<a href="https://www.amazon.de/s?k=Lenovo+Legion+laptop&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="accessories" data-name="gaming monitor">
-        <div class="emoji">🖥️</div>
-        <small>ACCESSORIES</small>
-        <h2>Gaming Monitors</h2>
-        <p>Explore monitors for your gaming setup.</p>
-        <a href="https://www.amazon.de/s?k=gaming+monitor&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="laptops" data-name="asus rog laptop">
+<div class="emoji">💻</div><small>LAPTOPS</small><h2>ASUS ROG</h2><p>Discover Republic of Gamers laptops.</p>
+<a href="https://www.amazon.de/s?k=ASUS+ROG+laptop&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="accessories" data-name="gaming controller">
-        <div class="emoji">🕹️</div>
-        <small>ACCESSORIES</small>
-        <h2>Gaming Controllers</h2>
-        <p>Find controllers for different gaming platforms.</p>
-        <a href="https://www.amazon.de/s?k=gaming+controller&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="laptops" data-name="acer predator laptop">
+<div class="emoji">💻</div><small>LAPTOPS</small><h2>Acer Predator</h2><p>Explore Acer Predator gaming laptops.</p>
+<a href="https://www.amazon.de/s?k=Acer+Predator+laptop&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="accessories" data-name="gaming chair">
-        <div class="emoji">💺</div>
-        <small>ACCESSORIES</small>
-        <h2>Gaming Chairs</h2>
-        <p>Explore chairs for your gaming space.</p>
-        <a href="https://www.amazon.de/s?k=gaming+chair&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="pcs" data-name="gaming desktop pc">
+<div class="emoji">🖥️</div><small>GAMING PCS</small><h2>Gaming Desktop PCs</h2><p>Discover complete gaming computers.</p>
+<a href="https://www.amazon.de/s?k=gaming+desktop+PC&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-      <article class="shop-product" data-category="accessories" data-name="gaming mouse pad">
-        <div class="emoji">🎯</div>
-        <small>ACCESSORIES</small>
-        <h2>Mouse Pads</h2>
-        <p>Discover mouse pads and extended desk mats.</p>
-        <a href="https://www.amazon.de/s?k=gaming+mouse+pad&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">Explore on Amazon ↗</a>
-      </article>
+<article class="shop-product" data-category="pcs" data-name="gaming pc rtx">
+<div class="emoji">🖥️</div><small>GAMING PCS</small><h2>RTX Gaming PCs</h2><p>Explore RTX gaming desktop systems.</p>
+<a href="https://www.amazon.de/s?k=RTX+gaming+PC&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-    </div>
+<article class="shop-product" data-category="pcs" data-name="mini pc computer">
+<div class="emoji">📦</div><small>COMPUTERS</small><h2>Mini PCs</h2><p>Discover compact computer systems.</p>
+<a href="https://www.amazon.de/s?k=mini+PC&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-    <p id="no-results">No matching products found. Try another search.</p>
-  </section>
+<article class="shop-product" data-category="monitors" data-name="gaming monitor">
+<div class="emoji">🖥️</div><small>MONITORS</small><h2>Gaming Monitors</h2><p>Explore monitors for gaming setups.</p>
+<a href="https://www.amazon.de/s?k=gaming+monitor&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
 
-  <p class="shop-note">
-    As an Amazon Associate I earn from qualifying purchases.
-    Amazon handles all orders, payments and deliveries.
-    Prices and availability may change.
-  </p>
+<article class="shop-product" data-category="monitors" data-name="240hz 144hz monitor">
+<div class="emoji">⚡</div><small>MONITORS</small><h2>High Refresh Monitors</h2><p>Explore 144Hz and 240Hz monitors.</p>
+<a href="https://www.amazon.de/s?k=240Hz+gaming+monitor&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="headsets" data-name="gaming headset">
+<div class="emoji">🎧</div><small>HEADSETS</small><h2>Gaming Headsets</h2><p>Find wired and wireless headsets.</p>
+<a href="https://www.amazon.de/s?k=gaming+headset&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="headsets" data-name="wireless gaming headset">
+<div class="emoji">🎧</div><small>HEADSETS</small><h2>Wireless Headsets</h2><p>Discover wireless gaming audio.</p>
+<a href="https://www.amazon.de/s?k=wireless+gaming+headset&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="keyboards" data-name="mechanical gaming keyboard">
+<div class="emoji">⌨️</div><small>KEYBOARDS</small><h2>Mechanical Keyboards</h2><p>Explore mechanical gaming keyboards.</p>
+<a href="https://www.amazon.de/s?k=mechanical+gaming+keyboard&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="keyboards" data-name="rgb keyboard">
+<div class="emoji">🌈</div><small>KEYBOARDS</small><h2>RGB Keyboards</h2><p>Discover RGB gaming keyboards.</p>
+<a href="https://www.amazon.de/s?k=RGB+gaming+keyboard&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="mice" data-name="gaming mouse">
+<div class="emoji">🖱️</div><small>GAMING MICE</small><h2>Gaming Mice</h2><p>Explore wired and wireless mice.</p>
+<a href="https://www.amazon.de/s?k=gaming+mouse&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="mice" data-name="wireless mouse">
+<div class="emoji">🖱️</div><small>GAMING MICE</small><h2>Wireless Mice</h2><p>Discover wireless gaming mice.</p>
+<a href="https://www.amazon.de/s?k=wireless+gaming+mouse&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="controllers" data-name="gaming controller">
+<div class="emoji">🎮</div><small>CONTROLLERS</small><h2>Gaming Controllers</h2><p>Find controllers for your gaming platform.</p>
+<a href="https://www.amazon.de/s?k=gaming+controller&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="controllers" data-name="xbox controller">
+<div class="emoji">🎮</div><small>CONTROLLERS</small><h2>Xbox Controllers</h2><p>Explore Xbox controller options.</p>
+<a href="https://www.amazon.de/s?k=Xbox+controller&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="controllers" data-name="playstation controller ps5">
+<div class="emoji">🎮</div><small>CONTROLLERS</small><h2>PlayStation Controllers</h2><p>Discover PlayStation controllers.</p>
+<a href="https://www.amazon.de/s?k=PS5+controller&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="audio" data-name="gaming speakers">
+<div class="emoji">🔊</div><small>AUDIO</small><h2>Gaming Speakers</h2><p>Explore speakers for your setup.</p>
+<a href="https://www.amazon.de/s?k=gaming+speakers&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="audio" data-name="bluetooth headphones">
+<div class="emoji">🎵</div><small>AUDIO</small><h2>Bluetooth Headphones</h2><p>Discover Bluetooth audio devices.</p>
+<a href="https://www.amazon.de/s?k=Bluetooth+headphones&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="network" data-name="gaming router">
+<div class="emoji">📡</div><small>NETWORKING</small><h2>Gaming Routers</h2><p>Explore routers for home networks.</p>
+<a href="https://www.amazon.de/s?k=gaming+router&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="network" data-name="wifi mesh system">
+<div class="emoji">🌐</div><small>NETWORKING</small><h2>Wi-Fi Mesh Systems</h2><p>Discover mesh Wi-Fi systems.</p>
+<a href="https://www.amazon.de/s?k=WiFi+mesh+system&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="storage" data-name="external ssd">
+<div class="emoji">💾</div><small>STORAGE</small><h2>External SSDs</h2><p>Find portable SSD storage.</p>
+<a href="https://www.amazon.de/s?k=external+SSD&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="storage" data-name="internal nvme ssd">
+<div class="emoji">💽</div><small>STORAGE</small><h2>NVMe SSDs</h2><p>Explore internal SSD upgrades.</p>
+<a href="https://www.amazon.de/s?k=NVMe+SSD&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="gaming chair">
+<div class="emoji">💺</div><small>ACCESSORIES</small><h2>Gaming Chairs</h2><p>Explore chairs for gaming setups.</p>
+<a href="https://www.amazon.de/s?k=gaming+chair&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="gaming desk">
+<div class="emoji">🪑</div><small>ACCESSORIES</small><h2>Gaming Desks</h2><p>Find desks for gaming spaces.</p>
+<a href="https://www.amazon.de/s?k=gaming+desk&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="mouse pad desk mat">
+<div class="emoji">🎯</div><small>ACCESSORIES</small><h2>Mouse Pads</h2><p>Discover mouse pads and desk mats.</p>
+<a href="https://www.amazon.de/s?k=gaming+mouse+pad&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="webcam streaming">
+<div class="emoji">📷</div><small>STREAMING</small><h2>Webcams</h2><p>Explore cameras for streaming.</p>
+<a href="https://www.amazon.de/s?k=streaming+webcam&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="microphone streaming">
+<div class="emoji">🎙️</div><small>STREAMING</small><h2>Streaming Microphones</h2><p>Discover microphones for streaming.</p>
+<a href="https://www.amazon.de/s?k=streaming+microphone&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="capture card">
+<div class="emoji">🎥</div><small>STREAMING</small><h2>Capture Cards</h2><p>Explore game capture devices.</p>
+<a href="https://www.amazon.de/s?k=game+capture+card&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="laptop cooling pad">
+<div class="emoji">❄️</div><small>ACCESSORIES</small><h2>Laptop Cooling Pads</h2><p>Discover laptop cooling accessories.</p>
+<a href="https://www.amazon.de/s?k=laptop+cooling+pad&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="phone cooler">
+<div class="emoji">🧊</div><small>ACCESSORIES</small><h2>Phone Coolers</h2><p>Explore mobile gaming cooling devices.</p>
+<a href="https://www.amazon.de/s?k=phone+cooler+gaming&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="usb c hub">
+<div class="emoji">🔌</div><small>ACCESSORIES</small><h2>USB-C Hubs</h2><p>Find hubs and connectivity accessories.</p>
+<a href="https://www.amazon.de/s?k=USB+C+hub&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="phone charger">
+<div class="emoji">🔋</div><small>ACCESSORIES</small><h2>Phone Chargers</h2><p>Explore compatible phone chargers.</p>
+<a href="https://www.amazon.de/s?k=phone+charger+USB+C&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="power bank">
+<div class="emoji">🔋</div><small>ACCESSORIES</small><h2>Power Banks</h2><p>Discover portable charging solutions.</p>
+<a href="https://www.amazon.de/s?k=power+bank&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+<article class="shop-product" data-category="accessories" data-name="gaming glasses">
+<div class="emoji">👓</div><small>ACCESSORIES</small><h2>Gaming Glasses</h2><p>Explore gaming glasses and eyewear.</p>
+<a href="https://www.amazon.de/s?k=gaming+glasses&tag=topgamingcybe-21" target="_blank" rel="sponsored noopener noreferrer">View on Amazon ↗</a></article>
+
+</div>
+
+<p id="no-results">No matching products found. Try another search.</p>
+</section>
+
+<p class="shop-note">
+As an Amazon Associate I earn from qualifying purchases.
+Amazon handles all orders, payments and deliveries.
+Prices and availability may change.
+</p>
 </main>
 
 <footer>
-  <a href="../index.html" class="logo">TOP<span>.</span></a>
-  <p>© 2026 TOP Gaming & Cyber. All rights reserved.</p>
-  <div class="legal-links">
-    <a href="../legal/impressum.html">Impressum</a> |
-    <a href="../legal/datenschutz.html">Privacy Policy</a> |
-    <a href="../legal/affiliate.html">Affiliate Disclosure</a>
-  </div>
-</footer>
-
-<script>
-(() => {
-  const search = document.getElementById("shop-search");
-  const cards = [...document.querySelectorAll(".shop-product")];
-  const buttons = [...document.querySelectorAll(".shop-categories button")];
-  const noResults = document.getElementById("no-results");
-  let category = "all";
-
-  function filterProducts() {
-    const term = search.value.toLowerCase().trim();
-    let visible = 0;
-
-    cards.forEach(card => {
-      const matchesCategory =
-        category === "all" || card.dataset.category === category;
-      const matchesSearch =
-        card.dataset.name.includes(term) ||
-        card.textContent.toLowerCase().includes(term);
-
-      const show = matchesCategory && matchesSearch;
-      card.hidden = !show;
-      if (show) visible++;
-    });
-
-    noResults.style.display = visible ? "none" : "block";
-  }
-
-  search.addEventListener("input", filterProducts);
-
-  buttons.forEach(button => {
-    button.addEventListener("click", () => {
-      category = button.dataset.filter;
-      buttons.forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
-      filterProducts();
-    });
-  });
-})();
-</script>
-
-<script src="../assets/script.js"></script>
-</body>
-</html>
+<a href="../index.html" class="logo">TOP<span>.</span></a>
+<p>© 2026 TOP Gaming & Cyber. All rights reserved.</p>
+<div class="legal-links">
+<a href="../legal/impressum.html">Impressum</a> |
+<a href="../legal/datenschutz.html">Privacy Policy</a> |
+<a href="../legal
