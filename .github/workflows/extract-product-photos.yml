@@ -1,0 +1,38 @@
+name: Extract TOPSTR product photos
+
+on:
+  push:
+    paths:
+      - "TOPSTR-73-unique-product-photos.zip"
+      - ".github/workflows/extract-product-photos.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract product photos
+        run: |
+          mkdir -p images/products
+          unzip -o TOPSTR-73-unique-product-photos.zip -d /tmp/topstr-photos
+          find /tmp/topstr-photos -type f -iname '*.jpg' -exec cp {} images/products/ \;
+          echo "Extracted $(find images/products -maxdepth 1 -type f -iname '*.jpg' | wc -l) product photos"
+
+      - name: Commit extracted photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/products
+          if ! git diff --cached --quiet; then
+            git commit -m "Add 73 TOPSTR product photos"
+            git push
+          else
+            echo "No new product photos to commit."
+          fi
