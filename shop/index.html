@@ -222,20 +222,97 @@ products.forEach(function(product,index){
   card.dataset.search = (name+" "+label+" "+description+" "+keywords).toLowerCase();
 
   const photoFiles = [
-    "01-gaming-smartphones.jpg","02-redmagic-phones.jpg","03-samsung-galaxy.jpg","04-apple-iphone.jpg","05-gaming-tablets.jpg","06-apple-ipad.jpg","07-gaming-laptops.jpg","08-lenovo-legion.jpg","09-asus-rog.jpg","10-acer-predator.jpg","11-gaming-desktop-pcs.jpg","12-rtx-gaming-pcs.jpg","13-mini-pcs.jpg","14-gaming-monitors.jpg","15-high-refresh-monitors.jpg","16-gaming-headsets.jpg","17-wireless-headsets.jpg","18-mechanical-keyboards.jpg","19-rgb-keyboards.jpg","20-gaming-mice.jpg","21-wireless-mice.jpg","22-gaming-controllers.jpg","23-xbox-controllers.jpg","24-playstation-controllers.jpg","25-gaming-speakers.jpg","26-bluetooth-headphones.jpg","27-gaming-routers.jpg","28-wi-fi-mesh-systems.jpg","29-external-ssds.jpg","30-nvme-ssds.jpg","31-gaming-chairs.jpg","32-gaming-desks.jpg","33-mouse-pads.jpg","34-webcams.jpg","35-streaming-microphones.jpg","36-capture-cards.jpg","37-laptop-cooling-pads.jpg","38-phone-coolers.jpg","39-usb-c-hubs.jpg","40-phone-chargers.jpg","41-power-banks.jpg","42-gaming-glasses.jpg","43-men-s-clothing.jpg","44-women-s-clothing.jpg","45-jackets-coats.jpg","46-bags-backpacks.jpg","47-sneakers.jpg","48-boots-outdoor-shoes.jpg","49-men-s-shoes.jpg","50-women-s-shoes.jpg","51-men-s-perfume.jpg","52-women-s-perfume.jpg","53-unisex-fragrances.jpg","54-makeup.jpg","55-skincare.jpg","56-hair-care-styling.jpg","57-personal-care.jpg","58-home-furniture.jpg","59-bedding-textiles.jpg","60-lighting-decor.jpg","61-cleaning-organization.jpg","62-cookware.jpg","63-kitchen-tools.jpg","64-coffee-tea.jpg","65-kitchen-appliances.jpg","66-fitness-equipment.jpg","67-cycling-gear.jpg","68-camping-outdoor.jpg","69-sports-equipment.jpg","70-toys.jpg","71-board-games.jpg","72-puzzles.jpg","73-collectibles-models.jpg"
+    "../images/products/01-gaming-smartphones.jpg",
+    "../images/products/02-redmagic-phones.jpg",
+    "../images/products/03-samsung-galaxy.jpg",
+    "../images/products/04-apple-iphone.jpg",
+    null,
+    null,
+    "../images/products/05-gaming-tablets.jpg",
+    null,
+    null,
+    null,
+    "../images/products/06-apple-ipad.jpg",
+    null,
+    "../images/products/08-lenovo-legion.jpg",
+    "../images/products/07-gaming-laptop.jpg",
+    null,
+    "../images/products/09-asus-rog.jpg",
+    null,
+    "../images/products/10-acer-predator.jpg",
+    null,
+    "../images/products/11-gaming-desktop-pcs.jpg",
+    null,
+    null,
+    "../images/products/12-rtx-gaming-pcs.jpg",
+    null,
+    null,
+    "../images/products/26-bluetooth-headphones.jpg",
+    null,
+    "../images/products/14-gaming-monitors.jpg",
+    null,
+    null,
+    "../images/products/21-wireless-mice.jpg",
+    "../images/products/22-gaming-controllers.jpg",
+    null,
+    "../images/products/24-playstation-controllers.jpg",
+    "../images/products/17-wireless-headsets.jpg",
+    "../images/products/18-mechanical-keyboards.jpg",
+    null,
+    null,
+    null,
+    "../images/products/19-rgb-keyboards.jpg",
+    "../images/products/29-external-ssds.jpg",
+    "../images/products/43-men-s-clothing.jpg",
+    "../images/products/44-women-s-clothing.jpg",
+    "../images/products/45-jackets-coats.jpg",
+    "../images/products/46-bags-backpacks.jpg",
+    "../images/products/47-sneakers.jpg",
+    "../images/products/48-boots-outdoor-shoes.jpg",
+    "../images/products/49-men-s-shoes.jpg",
+    "../images/products/50-women-s-shoes.jpg",
+    "../images/products/52-women-s-perfume.jpg",
+    "../images/products/53-unisex-fragrances.jpg",
+    "../images/products/54-makeup.jpg",
+    "../images/products/55-skincare.jpg",
+    "../images/products/56-hair-care-styling.jpg",
+    "../images/products/57-personal-care.jpg",
+    "../images/products/58-home-furniture.jpg",
+    "../images/products/59-bedding-textiles.jpg",
+    "../images/products/66-fitness-equipment.jpg",
+    "../images/products/61-cleaning-organization.jpg",
+    null,
+    "../images/products/68-camping-outdoor.jpg",
+    "../images/products/69-sports-equipment.jpg",
+    "../images/products/70-toys.jpg",
+    "../images/products/71-board-games.jpg",
+    "../images/products/72-puzzles.jpg",
+    "../images/products/73-collectibles-models.jpg",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
   ];
   const photo = document.createElement("img");
   photo.className = "product-photo";
-  photo.src = "../images/products/" + photoFiles[index];
   photo.alt = name;
   photo.loading = "lazy";
   photo.decoding = "async";
-  photo.onerror = function(){ photo.style.display = "none"; icon.hidden = false; };
 
   const icon = document.createElement("div");
   icon.className = "emoji";
   icon.textContent = emoji;
-  icon.hidden = true;
+  icon.hidden = Boolean(photoFiles[index]);
+
+  if (photoFiles[index]) {
+    photo.src = photoFiles[index];
+    photo.onerror = function(){ photo.style.display = "none"; icon.hidden = false; };
+  } else {
+    photo.hidden = true;
+  }
 
   const small = document.createElement("small");
   small.textContent = label;
