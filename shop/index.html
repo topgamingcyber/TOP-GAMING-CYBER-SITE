@@ -129,29 +129,7 @@ Amazon handles orders, payments and deliveries. Prices and availability may chan
 
 const affiliateTag = "topgamingcybe-21";
 
-const categoryPhotos = {
-  phones:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
-  tablets:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80",
-  laptops:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
-  pcs:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80",
-  monitors:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
-  headsets:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
-  keyboards:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
-  mice:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80",
-  controllers:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=800&q=80",
-  audio:"https://images.unsplash.com/photo-1593078166034-9a9c5e1c4b8d?auto=format&fit=crop&w=800&q=80",
-  network:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  storage:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80",
-  accessories:"https://images.unsplash.com/photo-1523206489230-c012c64b2b48?auto=format&fit=crop&w=800&q=80",
-  fashion:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
-  shoes:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
-  fragrance:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
-  beauty:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
-  home:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80",
-  kitchen:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80",
-  sports:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80",
-  toys:"https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=800&q=80"
-};
+
 
 const products = [
 ["phones","📱","SMARTPHONES","Gaming Smartphones","Explore powerful smartphones for mobile gaming.","gaming smartphone android mobile phone"],
@@ -235,7 +213,7 @@ const count = document.getElementById("shop-count");
 const noResults = document.getElementById("no-results");
 const buttons = document.querySelectorAll(".shop-categories button");
 
-products.forEach(function(product){
+products.forEach(function(product,index){
   const [category,emoji,label,name,description,keywords] = product;
 
   const card = document.createElement("article");
@@ -245,11 +223,11 @@ products.forEach(function(product){
 
   const photo = document.createElement("img");
   photo.className = "product-photo";
-  photo.src = categoryPhotos[category] || categoryPhotos.accessories;
-  photo.alt = name + " category photo";
+  photo.src = "https://loremflickr.com/640/420/" + encodeURIComponent(keywords.replace(/\s+/g," ")) + "?lock=" + (index + 1);
+  photo.alt = name;
   photo.loading = "lazy";
   photo.decoding = "async";
-  photo.onerror = function(){ photo.hidden = true; icon.hidden = false; };
+  photo.onerror = function(){ photo.style.display = "none"; icon.hidden = false; };
 
   const icon = document.createElement("div");
   icon.className = "emoji";
