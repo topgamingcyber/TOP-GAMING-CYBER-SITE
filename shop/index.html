@@ -221,9 +221,12 @@ products.forEach(function(product,index){
   card.dataset.category = category;
   card.dataset.search = (name+" "+label+" "+description+" "+keywords).toLowerCase();
 
+  const photoFiles = [
+    "01-gaming-smartphones.jpg","02-redmagic-phones.jpg","03-samsung-galaxy.jpg","04-apple-iphone.jpg","05-gaming-tablets.jpg","06-apple-ipad.jpg","07-gaming-laptops.jpg","08-lenovo-legion.jpg","09-asus-rog.jpg","10-acer-predator.jpg","11-gaming-desktop-pcs.jpg","12-rtx-gaming-pcs.jpg","13-mini-pcs.jpg","14-gaming-monitors.jpg","15-high-refresh-monitors.jpg","16-gaming-headsets.jpg","17-wireless-headsets.jpg","18-mechanical-keyboards.jpg","19-rgb-keyboards.jpg","20-gaming-mice.jpg","21-wireless-mice.jpg","22-gaming-controllers.jpg","23-xbox-controllers.jpg","24-playstation-controllers.jpg","25-gaming-speakers.jpg","26-bluetooth-headphones.jpg","27-gaming-routers.jpg","28-wi-fi-mesh-systems.jpg","29-external-ssds.jpg","30-nvme-ssds.jpg","31-gaming-chairs.jpg","32-gaming-desks.jpg","33-mouse-pads.jpg","34-webcams.jpg","35-streaming-microphones.jpg","36-capture-cards.jpg","37-laptop-cooling-pads.jpg","38-phone-coolers.jpg","39-usb-c-hubs.jpg","40-phone-chargers.jpg","41-power-banks.jpg","42-gaming-glasses.jpg","43-men-s-clothing.jpg","44-women-s-clothing.jpg","45-jackets-coats.jpg","46-bags-backpacks.jpg","47-sneakers.jpg","48-boots-outdoor-shoes.jpg","49-men-s-shoes.jpg","50-women-s-shoes.jpg","51-men-s-perfume.jpg","52-women-s-perfume.jpg","53-unisex-fragrances.jpg","54-makeup.jpg","55-skincare.jpg","56-hair-care-styling.jpg","57-personal-care.jpg","58-home-furniture.jpg","59-bedding-textiles.jpg","60-lighting-decor.jpg","61-cleaning-organization.jpg","62-cookware.jpg","63-kitchen-tools.jpg","64-coffee-tea.jpg","65-kitchen-appliances.jpg","66-fitness-equipment.jpg","67-cycling-gear.jpg","68-camping-outdoor.jpg","69-sports-equipment.jpg","70-toys.jpg","71-board-games.jpg","72-puzzles.jpg","73-collectibles-models.jpg"
+  ];
   const photo = document.createElement("img");
   photo.className = "product-photo";
-  photo.src = "https://loremflickr.com/640/420/" + encodeURIComponent(keywords.replace(/\s+/g," ")) + "?lock=" + (index + 1);
+  photo.src = "../images/products/" + photoFiles[index];
   photo.alt = name;
   photo.loading = "lazy";
   photo.decoding = "async";
