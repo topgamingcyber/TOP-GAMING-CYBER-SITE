@@ -27,7 +27,7 @@ body{background:#080b14;color:#f4f7ff;margin:0;font-family:Arial,sans-serif}
 .shop-product{padding:21px;border:1px solid #1d3558;border-radius:14px;background:linear-gradient(145deg,#142746,#0b1120);display:flex;flex-direction:column;min-height:230px}
 .shop-product:hover{border-color:#168cff;box-shadow:0 10px 25px #168cff18}
 .shop-product[hidden]{display:none!important}
-.shop-product .emoji{font-size:35px;margin-bottom:12px}
+.shop-product .emoji{font-size:35px;margin-bottom:12px}.shop-product .product-photo{width:100%;height:145px;object-fit:cover;border-radius:10px;margin:0 0 15px;background:#0b1526;border:1px solid #24446d}.shop-product .emoji[hidden]{display:none}
 .shop-product small{color:#42a5ff;letter-spacing:1px}
 .shop-product h2{font-size:19px;margin:7px 0}
 .shop-product p{color:#aebdd2;font-size:13px;flex:1}
@@ -129,6 +129,30 @@ Amazon handles orders, payments and deliveries. Prices and availability may chan
 
 const affiliateTag = "topgamingcybe-21";
 
+const categoryPhotos = {
+  phones:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+  tablets:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80",
+  laptops:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
+  pcs:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80",
+  monitors:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
+  headsets:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+  keyboards:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
+  mice:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80",
+  controllers:"https://images.unsplash.com/photo-160614 email?auto=format&fit=crop&w=800&q=80",
+  audio:"https://images.unsplash.com/photo-1593078166034-9a9c5e1c4b8d?auto=format&fit=crop&w=800&q=80",
+  network:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+  storage:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80",
+  accessories:"https://images.unsplash.com/photo-1523206489230-c012c64b2b48?auto=format&fit=crop&w=800&q=80",
+  fashion:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
+  shoes:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+  fragrance:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+  beauty:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
+  home:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80",
+  kitchen:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80",
+  sports:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80",
+  toys:"https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=800&q=80"
+};
+
 const products = [
 ["phones","📱","SMARTPHONES","Gaming Smartphones","Explore powerful smartphones for mobile gaming.","gaming smartphone android mobile phone"],
 ["phones","🎮","SMARTPHONES","REDMAGIC Phones","Explore REDMAGIC gaming phones.","redmagic phone gaming"],
@@ -219,9 +243,18 @@ products.forEach(function(product){
   card.dataset.category = category;
   card.dataset.search = (name+" "+label+" "+description+" "+keywords).toLowerCase();
 
+  const photo = document.createElement("img");
+  photo.className = "product-photo";
+  photo.src = categoryPhotos[category] || categoryPhotos.accessories;
+  photo.alt = name + " category photo";
+  photo.loading = "lazy";
+  photo.decoding = "async";
+  photo.onerror = function(){ photo.hidden = true; icon.hidden = false; };
+
   const icon = document.createElement("div");
   icon.className = "emoji";
   icon.textContent = emoji;
+  icon.hidden = true;
 
   const small = document.createElement("small");
   small.textContent = label;
@@ -238,7 +271,7 @@ products.forEach(function(product){
   link.rel = "sponsored noopener noreferrer";
   link.textContent = "View on Amazon ↗";
 
-  card.append(icon,small,heading,paragraph,link);
+  card.append(photo,icon,small,heading,paragraph,link);
   grid.appendChild(card);
 });
 
