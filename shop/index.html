@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
-<meta name="description" content="Explore gaming phones, laptops, PCs, monitors and accessories at TOPSTR.">
+<meta name="description" content="Shop technology, fashion, shoes, fragrance, beauty, home, kitchen, sports and more at TOPSTR.">
 <title>TOPSTR | Shop</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
@@ -67,7 +67,7 @@ footer a{color:#65baff}
 <section class="shop-hero">
 <p>TOPSTR STORE</p>
 <h1>Find Your Next Upgrade.</h1>
-<p>Explore gaming technology, equipment and accessories.</p>
+<p>Discover technology, fashion, beauty, home essentials, sports gear and more — all in one place.</p>
 <input id="shop-search" class="shop-search" type="search" placeholder="Search: RedMagic, iPhone, gaming laptop..." aria-label="Search products">
 <p id="shop-count" class="shop-count" aria-live="polite">Loading products...</p>
 </section>
@@ -86,13 +86,21 @@ footer a{color:#65baff}
 <button type="button" data-filter="audio">Audio</button>
 <button type="button" data-filter="network">Networking</button>
 <button type="button" data-filter="storage">Storage</button>
-<button type="button" data-filter="accessories">Accessories</button>
+<button type="button" data-filter="accessories">Tech Accessories</button>
+<button type="button" data-filter="fashion">Fashion</button>
+<button type="button" data-filter="shoes">Shoes</button>
+<button type="button" data-filter="fragrance">Perfume</button>
+<button type="button" data-filter="beauty">Beauty</button>
+<button type="button" data-filter="home">Home</button>
+<button type="button" data-filter="kitchen">Kitchen</button>
+<button type="button" data-filter="sports">Sports</button>
+<button type="button" data-filter="toys">Toys & Games</button>
 </div>
 
 <section>
 <div class="shop-heading">
 <p>EXPLORE TOP PRODUCTS</p>
-<h2>Gaming & Technology</h2>
+<h2>Shop Every Category</h2>
 </div>
 <div class="shop-grid" id="shop-grid"></div>
 <p id="no-results">No matching products found. Try another search.</p>
@@ -164,7 +172,38 @@ const products = [
 ["accessories","🔋","ACCESSORIES","Phone Chargers","Explore compatible phone chargers.","phone charger"],
 ["accessories","🔋","ACCESSORIES","Power Banks","Discover portable charging solutions.","power bank"],
 ["accessories","👓","ACCESSORIES","Gaming Glasses","Explore gaming glasses and eyewear.","gaming glasses"]
-];
+,
+["fashion","👕","FASHION","Men's Clothing","Explore everyday clothing, casualwear and essentials.","mens clothing"],
+["fashion","👗","FASHION","Women's Clothing","Discover clothing for everyday style and occasions.","womens clothing"],
+["fashion","🧥","FASHION","Jackets & Coats","Browse jackets, coats and seasonal layers.","jackets coats"],
+["fashion","👜","FASHION","Bags & Backpacks","Find everyday bags, backpacks and travel bags.","bags backpacks"],
+["shoes","👟","SHOES","Sneakers","Explore casual sneakers and everyday trainers.","sneakers shoes"],
+["shoes","🥾","SHOES","Boots & Outdoor Shoes","Browse boots and shoes for outdoor use.","boots outdoor shoes"],
+["shoes","👞","SHOES","Men's Shoes","Discover formal and casual men's footwear.","mens shoes"],
+["shoes","👠","SHOES","Women's Shoes","Explore women's footwear and everyday styles.","womens shoes"],
+["fragrance","香","FRAGRANCE","Men's Perfume","Explore men's fragrances and eau de parfum.","mens perfume fragrance"],
+["fragrance","🌸","FRAGRANCE","Women's Perfume","Discover women's fragrances and scents.","womens perfume fragrance"],
+["fragrance","🧴","FRAGRANCE","Unisex Fragrances","Browse unisex perfumes and fragrance gifts.","unisex perfume"],
+["beauty","💄","BEAUTY","Makeup","Explore makeup and cosmetics essentials.","makeup cosmetics"],
+["beauty","🧴","BEAUTY","Skincare","Discover skincare cleansers, moisturizers and more.","skincare"],
+["beauty","💇","BEAUTY","Hair Care & Styling","Browse hair care and styling tools.","hair care styling tools"],
+["beauty","🪥","PERSONAL CARE","Personal Care","Find grooming and personal care essentials.","personal care grooming"],
+["home","🛋️","HOME","Home Furniture","Explore furniture and home living essentials.","home furniture"],
+["home","🛏️","HOME","Bedding & Textiles","Discover bedding, pillows and home textiles.","bedding pillows"],
+["home","💡","HOME","Lighting & Decor","Browse lamps, lighting and home decoration.","home decor lighting"],
+["home","🧹","HOME","Cleaning & Organization","Find cleaning tools and storage organizers.","cleaning storage organization"],
+["kitchen","🍳","KITCHEN","Cookware","Explore pots, pans and cookware essentials.","cookware pots pans"],
+["kitchen","🔪","KITCHEN","Kitchen Tools","Discover useful kitchen utensils and tools.","kitchen utensils tools"],
+["kitchen","☕","KITCHEN","Coffee & Tea","Browse coffee makers, kettles and tea accessories.","coffee maker kettle tea"],
+["kitchen","🥤","KITCHEN","Kitchen Appliances","Find blenders, air fryers and small appliances.","kitchen appliances blender air fryer"],
+["sports","🏋️","SPORTS","Fitness Equipment","Explore home workout and fitness equipment.","fitness equipment home gym"],
+["sports","🚴","SPORTS","Cycling Gear","Browse cycling accessories and equipment.","cycling accessories"],
+["sports","🏕️","OUTDOOR","Camping & Outdoor","Discover camping, hiking and outdoor essentials.","camping hiking outdoor gear"],
+["sports","⚽","SPORTS","Sports Equipment","Find equipment for popular sports and activities.","sports equipment"],
+["toys","🧸","TOYS & GAMES","Toys","Explore toys, gifts and playtime essentials.","toys"],
+["toys","🎲","TOYS & GAMES","Board Games","Discover board games and family games.","board games"],
+["toys","🧩","TOYS & GAMES","Puzzles","Browse puzzles and brain games.","puzzles"],
+["toys","🚗","TOYS & GAMES","Collectibles & Models","Explore model kits, collectibles and hobby items.","collectibles model kits hobby"]];
 
 const grid = document.getElementById("shop-grid");
 const search = document.getElementById("shop-search");
