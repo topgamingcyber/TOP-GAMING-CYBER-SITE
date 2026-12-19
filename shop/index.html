@@ -221,7 +221,60 @@ products.forEach(function(product,index){
   card.dataset.category = category;
   card.dataset.search = (name+" "+label+" "+description+" "+keywords).toLowerCase();
 
-  const photoFiles = Array(73).fill(null);
+  const photoByProductIndex = {
+  0:"01-gaming-smartphones.jpg",
+  1:"03-samsung-galaxy.jpg",
+  3:"02-redmagic-phones.jpg",
+  4:"04-apple-iphone.jpg",
+  6:"05-gaming-tablets.jpg",
+  10:"06-apple-ipad.jpg",
+  12:"08-lenovo-legion.jpg",
+  13:"07-gaming-desktop-pcs.jpg",
+  15:"09-asus-rog.jpg",
+  17:"10-acer-predator.jpg",
+  19:"11-gaming-desktop-pcs.jpg",
+  21:"12-rtx-gaming-pcs.jpg",
+  24:"26-bluetooth-headphones.jpg",
+  26:"14-gaming-monitors.jpg",
+  28:"16-gaming-headsets.jpg",
+  29:"15-high-refresh-monitors.jpg",
+  30:"21-wireless-mice.jpg",
+  31:"22-gaming-controllers.jpg",
+  32:"23-xbox-controllers.jpg",
+  33:"17-wireless-headsets.jpg",
+  34:"18-mechanical-keyboards.jpg",
+  36:"20-gaming-mice.jpg",
+  38:"19-rgb-keyboards.jpg",
+  39:"29-external-ssds.jpg",
+  40:"28-wi-fi-mesh-systems.jpg",
+  41:"34-webcams.jpg",
+  42:"37-laptop-cooling-pads.jpg",
+  43:"42-gaming-glasses.jpg",
+  44:"38-phone-coolers.jpg",
+  45:"35-streaming-microphones.jpg",
+  46:"46-bags-backpacks.jpg",
+  47:"48-sneakers.jpg",
+  48:"49-boots-outdoor-shoes.jpg",
+  49:"50-men-s-shoes.jpg",
+  50:"52-women-s-shoes.jpg",
+  51:"53-men-s-perfume.jpg",
+  52:"54-women-s-perfume.jpg",
+  53:"55-unisex-fragrances.jpg",
+  54:"57-skincare.jpg",
+  55:"60-home-furniture.jpg",
+  56:"62-cookware.jpg",
+  57:"64-cleaning-organization.jpg",
+  58:"65-bedding-textiles.jpg",
+  59:"66-lighting-decor.jpg",
+  60:"67-cookware.jpg",
+  61:"68-kitchen-tools.jpg",
+  62:"70-coffee-tea.jpg",
+  63:"71-kitchen-appliances.jpg",
+  64:"73-sports-equipment.jpg"
+};
+const photoFiles = products.map((product,index) => photoByProductIndex[index]
+  ? "../images/products/" + photoByProductIndex[index]
+  : null);
   const photo = document.createElement("img");
   photo.className = "product-photo";
   photo.alt = name;
