@@ -20,7 +20,7 @@ body{background:#080b14;color:#f4f7ff;margin:0;font-family:Arial,sans-serif}
 .shop-count{text-align:center;color:#aebdd2;margin:16px 0}
 .shop-categories{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:27px 0}
 .shop-categories button{padding:10px 15px;border:1px solid #24528a;border-radius:25px;background:#101a2c;color:white;cursor:pointer}
-.shop-categories button.active,.shop-categories button:hover{background:#168cff;color:#061426}
+.shop-categories button.active,.shop-categories button:hover{background:#168cff;color:#061426}.shop-categories button:focus-visible,#shop-reset:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .shop-heading{margin:30px 0 18px}
 .shop-heading p{color:#42a5ff;font-size:12px;font-weight:bold;letter-spacing:3px}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
@@ -67,7 +67,7 @@ footer a{color:#65baff}
 <section class="shop-hero">
 <p>TOPSTR STORE</p>
 <h1>Find Your Next Upgrade.</h1>
-<p>Discover technology, fashion, beauty, home essentials, sports gear and more — all in one place.</p>
+<p>Explore product categories, search for what you need and compare options from Amazon.de.</p>
 <input id="shop-search" class="shop-search" type="search" placeholder="Search: RedMagic, iPhone, gaming laptop..." aria-label="Search products">
 <p id="shop-count" class="shop-count" aria-live="polite">Loading products...</p>
 </section>
@@ -78,7 +78,7 @@ footer a{color:#65baff}
 <small>Referral offer subject to the provider's eligibility requirements and terms. This is a referral link.</small>
 </section>
 
-<div class="shop-categories" aria-label="Product categories">
+<div class="shop-categories" role="group" aria-label="Filter product categories">
 <button type="button" class="active" data-filter="all">All Products</button>
 <button type="button" data-filter="phones">Phones</button>
 <button type="button" data-filter="tablets">Tablets</button>
@@ -106,10 +106,10 @@ footer a{color:#65baff}
 <section>
 <div class="shop-heading">
 <p>EXPLORE TOP PRODUCTS</p>
-<h2>Shop Every Category</h2>
+<h2>Browse Product Categories</h2>
 </div>
 <div class="shop-grid" id="shop-grid"></div>
-<p id="no-results">No matching products found. Try another search.</p>
+<div id="no-results"><p>No matching products found. Try another search or reset your filters.</p><button id="shop-reset" type="button" class="button secondary" style="margin-top:14px;cursor:pointer">Show all categories</button></div>
 </section>
 
 <p class="shop-note">
@@ -222,6 +222,7 @@ const search = document.getElementById("shop-search");
 const count = document.getElementById("shop-count");
 const noResults = document.getElementById("no-results");
 const buttons = document.querySelectorAll(".shop-categories button");
+const resetButton = document.getElementById("shop-reset");
 
 products.forEach(function(product,index){
   const [category,emoji,label,name,description,keywords] = product;
@@ -297,11 +298,28 @@ function filterProducts(){
 search.addEventListener("input",filterProducts);
 
 buttons.forEach(function(button){
+  button.setAttribute("aria-pressed", String(button.dataset.filter === "all"));
+});
+
+resetButton.addEventListener("click",function(){
+  search.value = "";
+  activeCategory = "all";
+  buttons.forEach(function(button){
+    const active = button.dataset.filter === "all";
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+  filterProducts();
+  search.focus();
+});
+
+buttons.forEach(function(button){
   button.addEventListener("click",function(){
     activeCategory = button.dataset.filter;
 
     buttons.forEach(function(item){
       item.classList.toggle("active",item === button);
+      item.setAttribute("aria-pressed", String(item === button));
     });
 
     filterProducts();
